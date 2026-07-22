@@ -1,0 +1,4 @@
+Request: Install Postman
+Status: Success
+Duration: 0s
+Summary: Completed 'Install Postman' with status Success.

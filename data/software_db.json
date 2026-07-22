@@ -1,0 +1,8 @@
+{
+  "git": {"winget_id": "Git.Git", "verify": "git --version"},
+  "java": {"winget_id": "Oracle.JDK.21", "verify": "java -version", "env_vars": ["JAVA_HOME"]},
+  "node": {"winget_id": "OpenJS.NodeJS.LTS", "verify": "node --version"},
+  "python": {"winget_id": "Python.Python.3.12", "verify": "python --version"},
+  "postman": {"winget_id": "Postman.Postman", "verify": "winget list Postman"},
+  "vscode": {"winget_id": "Microsoft.VisualStudioCode", "verify": "code --version"}
+}

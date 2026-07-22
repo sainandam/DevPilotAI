@@ -1,0 +1,26 @@
+{
+  "request": "open chrome",
+  "status": "Failed",
+  "duration": "16s",
+  "installed": [
+    "Install Google Chrome"
+  ],
+  "configured": [
+    "Verify Installation"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect OS",
+      "command": "systeminfo | findstr /B /C:\"OS Name\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 5,
+  "errors": 4,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'open chrome' with status Failed. Encountered 4 error(s)."
+}

@@ -1,0 +1,24 @@
+{
+  "request": "install git",
+  "status": "Partial",
+  "duration": "4m 53s",
+  "installed": [
+    "Install Git after a previous failed attempt due to permission and lock file issues."
+  ],
+  "configured": [],
+  "verified": [
+    {
+      "check_name": "Check for existing Git installation",
+      "command": "try { $gitVersion = (git --version).Trim(); if ($gitVersion) { Write-Host \"Git is already installed: $gitVersion\" } else { Write-Host \"Git is not installed.\" } } catch { Write-Host \"Git is not installed.\" }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 6,
+  "errors": 5,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'install git' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully."
+}

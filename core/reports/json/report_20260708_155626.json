@@ -1,0 +1,58 @@
+{
+  "request": "install git",
+  "status": "Success",
+  "duration": "0s",
+  "installed": [
+    "Install Git"
+  ],
+  "configured": [
+    "Configure Environment"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect OS",
+      "command": "systeminfo | findstr /B /C:\"OS Name\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Admin",
+      "command": "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Run Installer",
+      "command": "winget install Git.Git --accept-package-agreements --accept-source-agreements",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "git --version",
+      "command": "git --version",
+      "expected": "exit code 0",
+      "actual": "git version 2.53.0.windows.2",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 4,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install git' with status Success."
+}

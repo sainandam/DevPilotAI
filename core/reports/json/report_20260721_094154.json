@@ -1,0 +1,24 @@
+{
+  "request": "install git",
+  "status": "Partial",
+  "duration": "3m 29s",
+  "installed": [
+    "Install Git (Recovery from Administrator Privileges failure)"
+  ],
+  "configured": [],
+  "verified": [
+    {
+      "check_name": "Check existing Git installation",
+      "command": "try { git --version | Out-String } catch { \"Git is not installed.\" }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 6,
+  "errors": 5,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'install git' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully."
+}

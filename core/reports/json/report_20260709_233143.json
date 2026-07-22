@@ -1,0 +1,74 @@
+{
+  "request": "install postman",
+  "status": "Failed",
+  "duration": "0s",
+  "installed": [
+    "Install Postman"
+  ],
+  "configured": [
+    "Verify Installation"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect OS",
+      "command": "systeminfo | findstr /B /C:\"OS Name\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Admin",
+      "command": "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Disk Space",
+      "command": "(Get-CimInstance Win32_LogicalDisk -Filter \"DeviceID='C:'\").FreeSpace / 1GB",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Run Installer",
+      "command": "winget install Postman.Postman --accept-package-agreements --accept-source-agreements -e",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "winget list Postman",
+      "command": "winget list Postman",
+      "expected": "exit code 0",
+      "actual": "'winget' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL - Exit code: 1 | Output: 'winget' is not recognized as an internal or external command,\noperable program or batch file."
+    },
+    {
+      "check_name": "winget list Postman",
+      "command": "winget list Postman",
+      "expected": "exit code 0",
+      "actual": "'winget' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL - Exit code: 1 | Output: 'winget' is not recognized as an internal or external command,\noperable program or batch file."
+    }
+  ],
+  "commands_executed": 7,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install postman' with status Failed."
+}

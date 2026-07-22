@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>DevPilot AI Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; }
+.pass { color: green; } .fail { color: red; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ddd; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>DevPilot AI — Installation Report</h1>
+<p><strong>Request:</strong> Install Git</p>
+<p><strong>Status:</strong> <span class="fail">Failed</span></p>
+<p><strong>Duration:</strong> 1s</p>
+<p><strong>Commands Executed:</strong> 11</p>
+<p><strong>Errors:</strong> 0</p>
+<p><strong>Recovered:</strong> No</p>
+<h2>Installed</h2>
+<ul><li>Install Git using its official winget package ID.</li></ul>
+<h2>Verification</h2>
+<table><tr><th>Check</th><th>Result</th><th>Output</th></tr><tr><td>Get-ComputerInfo | Select-Object OsName, OsVersion</td><td>FAIL</td><td>'Get-ComputerInfo' is not recognized as an internal or external command,
+operable program or batch f</td></tr><tr><td>Internet connectivity</td><td>PASS</td><td>Connected</td></tr><tr><td>$currentPrincipal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent()); $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)</td><td>FAIL</td><td>'$currentPrincipal' is not recognized as an internal or external command,
+operable program or batch </td></tr><tr><td>winget --version</td><td>FAIL</td><td>'winget' is not recognized as an internal or external command,
+operable program or batch file.</td></tr><tr><td>winget source update</td><td>FAIL</td><td>'winget' is not recognized as an internal or external command,
+operable program or batch file.</td></tr><tr><td>winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements</td><td>FAIL</td><td>'winget' is not recognized as an internal or external command,
+operable program or batch file.</td></tr><tr><td>(Get-Command git -ErrorAction SilentlyContinue).Path</td><td>FAIL</td><td>.Path was unexpected at this time.</td></tr><tr><td>git config --global user.name "Your Name"</td><td>PASS</td><td></td></tr><tr><td>git config --global user.email "your.email@example.com"</td><td>PASS</td><td></td></tr><tr><td>git --version</td><td>PASS</td><td>git version 2.53.0.windows.2</td></tr><tr><td>git help</td><td>PASS</td><td>usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]
+           [--exec-path[=<</td></tr></table>
+<h2>Summary</h2>
+<p>Completed 'Install Git' with status Failed.</p>
+</body></html>

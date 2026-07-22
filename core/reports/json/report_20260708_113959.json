@@ -1,0 +1,114 @@
+{
+  "request": "install git",
+  "status": "Success",
+  "duration": "1m 47s",
+  "installed": [
+    "Install Git using the Chocolatey package manager."
+  ],
+  "configured": [
+    "Verify Git in PATH"
+  ],
+  "verified": [
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Administrator Rights",
+      "command": "$IsAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); if (-not $IsAdmin) { Write-Host 'Administrator privileges required.' }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Chocolatey Installation",
+      "command": "Get-Command choco -ErrorAction SilentlyContinue",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Chocolatey (if not present)",
+      "command": "if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')) }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Administrator Rights",
+      "command": "$IsAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); if (-not $IsAdmin) { Write-Host 'Administrator privileges required.' }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Chocolatey Installation",
+      "command": "Get-Command choco -ErrorAction SilentlyContinue",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Chocolatey (if not present)",
+      "command": "if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')) }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Git via Chocolatey",
+      "command": "choco install git -y",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Git in PATH",
+      "command": "Get-Command git -ErrorAction SilentlyContinue",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Git Version",
+      "command": "git --version",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Git Help",
+      "command": "git help",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 12,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install git' with status Success."
+}

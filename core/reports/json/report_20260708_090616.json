@@ -1,0 +1,74 @@
+{
+  "request": "install postman",
+  "status": "Success",
+  "duration": "0s",
+  "installed": [
+    "Install Postman using its official winget package ID."
+  ],
+  "configured": [
+    "No Specific Configuration Required"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect Operating System",
+      "command": "Get-ComputerInfo | Select-Object OsName, OsVersion",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Administrator Rights",
+      "command": "[Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Winget Availability and Update",
+      "command": "winget --version; if ($LASTEXITCODE -ne 0) { Write-Host 'Winget not found. Please install or update from Microsoft Store.' } else { winget upgrade --all --silent --accept-source-agreements }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Postman via Winget",
+      "command": "winget install Postman.Postman --accept-package-agreements --accept-source-agreements",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Postman Installation Path",
+      "command": "Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Where-Object {$_.DisplayName -like 'Postman*'} | Select-Object DisplayName, InstallLocation, DisplayVersion",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Attempt to Launch Postman",
+      "command": "Start-Process -FilePath \"$env:LOCALAPPDATA\\Postman\\app-*\\Postman.exe\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 7,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install postman' with status Success."
+}

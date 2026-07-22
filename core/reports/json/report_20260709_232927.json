@@ -1,0 +1,76 @@
+{
+  "request": "Install Git",
+  "status": "Partial",
+  "duration": "2m 1s",
+  "installed": [
+    "Run the Chocolatey command to install Git silently."
+  ],
+  "configured": [
+    "Verify Git in PATH",
+    "Set Git Global User Name (Optional)",
+    "Set Git Global User Email (Optional)"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect Operating System",
+      "command": "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Administrative Rights",
+      "command": "powershell.exe -Command \"([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\"",
+      "expected": "Success",
+      "actual": ").IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) was unexpected at this time.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    },
+    {
+      "check_name": "Check Disk Space",
+      "command": "powershell.exe -Command \"Get-PSDrive C | Select-Object Free\"",
+      "expected": "Success",
+      "actual": "'Get-PSDrive' is not recognized as an internal or external command,\noperable program or batch file.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    },
+    {
+      "check_name": "Check Chocolatey Installation",
+      "command": "choco --version",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Chocolatey (if needed)",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& { Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')) --force-dependencies }\"",
+      "expected": "Success",
+      "actual": "'Set-ExecutionPolicy' is not recognized as an internal or external command,\noperable program or batch file.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    },
+    {
+      "check_name": "Verify Git Version",
+      "command": "git --version",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 13,
+  "errors": 6,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'Install Git' with status Partial. Encountered 6 error(s). Automatic recovery was applied successfully."
+}

@@ -1,0 +1,32 @@
+{
+  "request": "install postman",
+  "status": "Partial",
+  "duration": "3m 45s",
+  "installed": [
+    "Install Postman"
+  ],
+  "configured": [],
+  "verified": [
+    {
+      "check_name": "Check for existing Chocolatey installation of Postman",
+      "command": "if (choco list --local-only postman | Select-String -Quiet 'postman') { Write-Host 'Postman is already installed via Chocolatey.' } else { Write-Host 'Postman not found via Chocolatey.' }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check for Postman executable in common installation path",
+      "command": "if (Test-Path \"$env:LOCALAPPDATA\\Postman\\Postman.exe\") { Write-Host 'Postman executable found in common path.' } else { Write-Host 'Postman executable not found.' }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 7,
+  "errors": 5,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'install postman' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully."
+}

@@ -1,0 +1,4 @@
+Request: open chrome
+Status: Failed
+Duration: 16s
+Summary: Completed 'open chrome' with status Failed. Encountered 4 error(s).

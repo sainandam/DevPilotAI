@@ -1,0 +1,26 @@
+{
+  "request": "Install Git",
+  "status": "Failed",
+  "duration": "5s",
+  "installed": [
+    "Install Git"
+  ],
+  "configured": [
+    "Verify Git Config"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect OS",
+      "command": "systeminfo | findstr /B /C:\"OS Name\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 2,
+  "errors": 1,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'Install Git' with status Failed. Encountered 1 error(s)."
+}

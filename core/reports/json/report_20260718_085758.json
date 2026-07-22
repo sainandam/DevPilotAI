@@ -1,0 +1,42 @@
+{
+  "request": "install git",
+  "status": "Failed",
+  "duration": "15s",
+  "installed": [
+    "Install Git"
+  ],
+  "configured": [
+    "Verify Git Config"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect OS",
+      "command": "systeminfo | findstr /B /C:\"OS Name\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Git Config",
+      "command": "git config --global user.name",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "git --version",
+      "command": "git --version",
+      "expected": "exit code 0",
+      "actual": "git version 2.55.0.windows.2",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 5,
+  "errors": 2,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install git' with status Failed. Encountered 2 error(s)."
+}

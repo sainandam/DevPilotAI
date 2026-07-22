@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Apply Outfit font globally to all streamlit UI text elements */
+html, body, [class*="css"], .stText, .stMarkdown {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Card glassmorphism container */
+.agent-card {
+    background: rgba(17, 25, 40, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.agent-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(9, 132, 227, 0.4);
+}
+
+/* Terminal styled output box */
+.terminal-container {
+    background-color: #0b0f19;
+    border-left: 4px solid #00cec9;
+    border-radius: 0 8px 8px 0;
+    padding: 15px;
+    margin: 10px 0;
+    font-family: 'Fira Code', monospace;
+    color: #a5b1c2;
+    overflow-x: auto;
+    font-size: 13.5px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.terminal-header {
+    background-color: #171d2b;
+    border-radius: 8px 8px 0 0;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #636e72;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Status dots for terminal */
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+.terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.terminal-dot.red { background-color: #ff7675; }
+.terminal-dot.yellow { background-color: #ffeaa7; }
+.terminal-dot.green { background-color: #55efc4; }
+
+/* Micro-animations and hover transitions for Streamlit buttons */
+div.stButton > button {
+    background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(9, 132, 227, 0.25) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.stButton > button:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(0, 206, 201, 0.4) !important;
+}
+
+div.stButton > button:active {
+    transform: scale(0.98) !important;
+}
+
+/* Metric stats style */
+.metric-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Timeline Phase representation */
+.timeline-item {
+    position: relative;
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+    padding-left: 20px;
+    padding-bottom: 20px;
+}
+
+.timeline-item.active {
+    border-left: 2px solid #00cec9;
+}
+
+.timeline-item.done {
+    border-left: 2px solid #2ecc71;
+}
+
+.timeline-item.failed {
+    border-left: 2px solid #e74c3c;
+}
+
+.timeline-circle {
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #2d3436;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.timeline-item.active .timeline-circle {
+    background-color: #00cec9;
+    border-color: rgba(0, 206, 201, 0.3);
+    box-shadow: 0 0 8px #00cec9;
+}
+
+.timeline-item.done .timeline-circle {
+    background-color: #2ecc71;
+    border-color: rgba(46, 204, 113, 0.3);
+    box-shadow: 0 0 8px #2ecc71;
+}
+
+.timeline-item.failed .timeline-circle {
+    background-color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.3);
+    box-shadow: 0 0 8px #e74c3c;
+}

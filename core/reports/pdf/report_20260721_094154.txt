@@ -1,0 +1,4 @@
+Request: install git
+Status: Partial
+Duration: 3m 29s
+Summary: Completed 'install git' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully.

@@ -1,0 +1,48 @@
+{
+  "request": "install postman",
+  "status": "Success",
+  "duration": "0s",
+  "installed": [
+    "Install Postman desktop application on Windows."
+  ],
+  "configured": [],
+  "verified": [
+    {
+      "check_name": "Check for existing Postman installation",
+      "command": "if (Get-Package -Name \"Postman\" -ErrorAction SilentlyContinue) { Write-Host \"Postman is already installed.\" ; exit 0 } else { Write-Host \"Postman is not currently installed.\" }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Postman via Chocolatey",
+      "command": "choco install postman -y",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Postman package installation with Chocolatey",
+      "command": "if (Get-Package -Name \"Postman\" -ErrorAction SilentlyContinue) { Write-Host \"Postman package verified by Chocolatey.\" } else { Write-Error \"Postman package not found by Chocolatey.\" ; exit 1 }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Postman executable presence",
+      "command": "if (Test-Path \"$env:LOCALAPPDATA\\Postman\\app-*\\Postman.exe\") { Write-Host \"Postman executable found in LOCALAPPDATA.\" } else { Write-Error \"Postman executable not found in common installation path.\" ; exit 1 }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 4,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'install postman' with status Success."
+}

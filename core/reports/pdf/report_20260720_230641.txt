@@ -1,0 +1,4 @@
+Request: install git
+Status: Failed
+Duration: 14s
+Summary: Completed 'install git' with status Failed. Encountered 2 error(s).

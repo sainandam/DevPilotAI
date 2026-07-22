@@ -1,0 +1,24 @@
+{
+  "request": "install postman",
+  "status": "Partial",
+  "duration": "23m 31s",
+  "installed": [
+    "Install Postman"
+  ],
+  "configured": [],
+  "verified": [
+    {
+      "check_name": "Check if Postman is already installed via Chocolatey",
+      "command": "if (choco list --local-only postman -r) { Write-Host 'Postman is already installed.' } else { Write-Host 'Postman is not installed.' }",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 4,
+  "errors": 3,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'install postman' with status Partial. Encountered 3 error(s). Automatic recovery was applied successfully."
+}

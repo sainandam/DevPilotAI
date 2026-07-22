@@ -1,0 +1,58 @@
+{
+  "request": "echo hello",
+  "status": "Success",
+  "duration": "2s",
+  "installed": [
+    "echo hello"
+  ],
+  "configured": [
+    "No Configuration Needed"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect Operating System",
+      "command": "Get-ComputerInfo | Select-Object OsName, OsVersion, OsPlatform",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Admin Rights",
+      "command": "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Execute 'echo hello'",
+      "command": "echo hello",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Output",
+      "command": "N/A",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 4,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'echo hello' with status Success."
+}

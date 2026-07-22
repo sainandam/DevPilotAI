@@ -1,0 +1,4 @@
+{
+  "JAVA_HOME": "%ProgramFiles%\\Java\\jdk-21",
+  "NODE_PATH": "%ProgramFiles%\\nodejs"
+}

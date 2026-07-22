@@ -1,0 +1,4 @@
+Request: echo hello
+Status: Success
+Duration: 2s
+Summary: Completed 'echo hello' with status Success.

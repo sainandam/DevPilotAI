@@ -1,0 +1,90 @@
+{
+  "request": "Install Git",
+  "status": "Failed",
+  "duration": "1s",
+  "installed": [
+    "Run the winget command to install Git."
+  ],
+  "configured": [
+    "Verify Git in PATH"
+  ],
+  "verified": [
+    {
+      "check_name": "Get-ComputerInfo | Select-Object OsName, OsVersion, OsPlatform",
+      "command": "Get-ComputerInfo | Select-Object OsName, OsVersion, OsPlatform",
+      "expected": "exit code 0",
+      "actual": "'Get-ComputerInfo' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "$currentPrincipal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent()); $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "command": "$currentPrincipal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent()); $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "exit code 0",
+      "actual": "'$currentPrincipal' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "Get-Command winget -ErrorAction SilentlyContinue",
+      "command": "Get-Command winget -ErrorAction SilentlyContinue",
+      "expected": "exit code 0",
+      "actual": "'Get-Command' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "winget install --id Git.Git --source winget --accept-package-agreements --accept-source-agreements --silent --download",
+      "command": "winget install --id Git.Git --source winget --accept-package-agreements --accept-source-agreements --silent --download",
+      "expected": "exit code 0",
+      "actual": "'winget' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "winget install --id Git.Git --source winget --accept-package-agreements --accept-source-agreements --silent",
+      "command": "winget install --id Git.Git --source winget --accept-package-agreements --accept-source-agreements --silent",
+      "expected": "exit code 0",
+      "actual": "'winget' is not recognized as an internal or external command,\noperable program or batch file.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "(Get-Command git -ErrorAction SilentlyContinue).Path",
+      "command": "(Get-Command git -ErrorAction SilentlyContinue).Path",
+      "expected": "exit code 0",
+      "actual": ".Path was unexpected at this time.",
+      "passed": false,
+      "message": "FAIL"
+    },
+    {
+      "check_name": "git --version",
+      "command": "git --version",
+      "expected": "exit code 0",
+      "actual": "git version 2.53.0.windows.2",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "where git",
+      "command": "where git",
+      "expected": "exit code 0",
+      "actual": "C:\\Program Files\\Git\\cmd\\git.exe\nC:\\Program Files\\Git\\bin\\git.exe",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 9,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'Install Git' with status Failed."
+}

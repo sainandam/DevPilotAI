@@ -1,0 +1,4 @@
+Request: install git
+Status: Success
+Duration: 1m 29s
+Summary: Completed 'install git' with status Success.

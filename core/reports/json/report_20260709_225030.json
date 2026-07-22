@@ -1,0 +1,58 @@
+{
+  "request": "Install Postman",
+  "status": "Partial",
+  "duration": "1m 49s",
+  "installed": [
+    "Run the Chocolatey command to install Postman silently."
+  ],
+  "configured": [
+    "No Specific Configuration Needed"
+  ],
+  "verified": [
+    {
+      "check_name": "Check Operating System",
+      "command": "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Internet Connectivity",
+      "command": "powershell -Command \"Test-NetConnection -ComputerName google.com -Port 80\"",
+      "expected": "Success",
+      "actual": "'Test-NetConnection' is not recognized as an internal or external command,\noperable program or batch file.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    },
+    {
+      "check_name": "Verify Administrator Rights",
+      "command": "powershell -Command \"([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\"",
+      "expected": "Success",
+      "actual": ").IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) was unexpected at this time.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    },
+    {
+      "check_name": "Check Chocolatey Installation",
+      "command": "choco -v",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Chocolatey (if not present)",
+      "command": "powershell -command \"Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))\"",
+      "expected": "Success",
+      "actual": "'Set-ExecutionPolicy' is not recognized as an internal or external command,\noperable program or batch file.\n",
+      "passed": false,
+      "message": "FAIL \u2014 command returned non-zero exit code"
+    }
+  ],
+  "commands_executed": 10,
+  "errors": 5,
+  "recovered": true,
+  "warnings": [],
+  "summary": "Completed 'Install Postman' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully."
+}

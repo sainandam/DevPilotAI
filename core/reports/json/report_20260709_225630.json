@@ -1,0 +1,82 @@
+{
+  "request": "Install Postman",
+  "status": "Success",
+  "duration": "0s",
+  "installed": [
+    "Run the Chocolatey command to install Postman silently."
+  ],
+  "configured": [
+    "No Specific Configuration Needed"
+  ],
+  "verified": [
+    {
+      "check_name": "Detect Operating System",
+      "command": "(Get-CimInstance Win32_OperatingSystem).Caption",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Internet connectivity",
+      "command": "Test-Connection 8.8.8.8",
+      "expected": "Connected",
+      "actual": "Connected",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Administrative Rights",
+      "command": "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Check Chocolatey Installation",
+      "command": "Get-Command choco -ErrorAction SilentlyContinue",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Chocolatey (if not found)",
+      "command": "Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Install Postman via Chocolatey",
+      "command": "choco install postman -y",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Verify Postman Executable Path",
+      "command": "Test-Path \"$env:LOCALAPPDATA\\Postman\\app\\Postman.exe\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    },
+    {
+      "check_name": "Launch Postman Application",
+      "command": "Start-Process -FilePath \"$env:LOCALAPPDATA\\Postman\\app\\Postman.exe\"",
+      "expected": "Step completed",
+      "actual": "Completed",
+      "passed": true,
+      "message": "PASS"
+    }
+  ],
+  "commands_executed": 8,
+  "errors": 0,
+  "recovered": false,
+  "warnings": [],
+  "summary": "Completed 'Install Postman' with status Success."
+}

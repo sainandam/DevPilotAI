@@ -1,0 +1,4 @@
+Request: Install Postman
+Status: Partial
+Duration: 1m 49s
+Summary: Completed 'Install Postman' with status Partial. Encountered 5 error(s). Automatic recovery was applied successfully.
